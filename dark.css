@@ -1,15 +1,85 @@
-/* 使用 CSS filter 來快速實現 Dark Mode，反轉顏色並調整色相 */
-html {
-    filter: invert(95%) hue-rotate(180deg) !important;
-    background: white !important;
+/* 使用你指定的更深灰底 #2e2e2e 以及淡紫色 #e0b0ff */
+
+:root {
+    --bg-dark-gray: #2e2e2e;
+    --text-mauve: #e0b0ff;
+    --accent-gray: #3d3d3d; /* 稍微淺一點點的灰，用於區分按鈕和輸入框 */
+    
+    /* 覆蓋 Google 系統變數 */
+    --md-sys-color-background: var(--bg-dark-gray) !important;
+    --md-sys-color-surface: var(--bg-dark-gray) !important;
+    --md-sys-color-on-surface: var(--text-mauve) !important;
+    --md-sys-color-primary: var(--text-mauve) !important;
+    --md-sys-color-on-primary: var(--bg-dark-gray) !important;
+    --md-sys-color-surface-variant: var(--accent-gray) !important;
+    --md-sys-color-on-surface-variant: var(--text-mauve) !important;
+    --md-sys-color-outline: var(--text-mauve) !important;
 }
 
-/* 避免圖片、SVG 影片等媒體元素被反轉兩次變成負片，所以把它們再反轉回來 */
-img, svg, video, iframe, canvas {
-    filter: invert(100%) hue-rotate(180deg) !important;
+html, body {
+    background-color: #2e2e2e !important;
+    color: #e0b0ff !important;
 }
 
-/* 針對 Google Translate 的一些特定修正，確保底色正確 */
-body {
-    background-color: white !important;
+/* ==== 新增：徹底移除所有的漸層遮罩與背景 ==== */
+/* Google Translate 常使用白色漸層 (linear-gradient) 來製作文字過長時的「邊緣淡出」效果 */
+*, ::before, ::after {
+    background-image: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+/* 清除大容器背景，顯示底層的 #2e2e2e */
+header, c-wiz, main, nav, section, article {
+    background-color: transparent !important;
+}
+
+/* 針對 Google Translate 許多預設為白色的 div 進行背景清除 */
+div {
+    background-color: transparent !important;
+}
+
+/* 讓帶有陰影或彈出的浮動視窗(如語言選單、對話框)維持實體深灰色背景 */
+div[role="menu"], div[role="listbox"], div[role="dialog"], .VfPpkd-xl07Ob-XxIAqe {
+    background-color: #3d3d3d !important;
+    border: 1px solid #e0b0ff !important;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.7) !important;
+}
+
+/* 輸入框與按鈕區塊，給予稍微淺一點的灰底以突顯範圍，並加上淡紫色邊框 */
+textarea, input, button, select, ul, li, .er8xn, .VfPpkd-LgbsSe, .VfPpkd-Bz112c-LgbsSe {
+    background-color: #3d3d3d !important; 
+    border-color: #e0b0ff !important;
+}
+
+/* 強制所有文字與連結變成你的淡紫色 #e0b0ff */
+h1, h2, h3, h4, h5, h6, p, span, a, div, label, input, textarea, button {
+    color: #e0b0ff !important;
+}
+
+/* 確保所有圖示(SVG)也變成淡紫色 */
+svg {
+    fill: #e0b0ff !important;
+    color: #e0b0ff !important;
+}
+
+/* 翻譯的兩個大方框邊界，使用帶有一點透明度的淡紫色邊框 */
+.BfL1xc, .er8xn {
+    border: 1px solid rgba(224, 176, 255, 0.4) !important;
+    border-radius: 8px !important;
+}
+
+/* 選取文字時的反白顏色 (紫底灰字) */
+::selection {
+    background-color: #e0b0ff !important;
+    color: #2e2e2e !important;
+}
+::-moz-selection {
+    background-color: #e0b0ff !important;
+    color: #2e2e2e !important;
+}
+
+/* 針對 Google 導航欄等特定元件背景的修正 */
+.VfPpkd-T096fb-LgbsSe {
+    background-color: transparent !important;
 }
