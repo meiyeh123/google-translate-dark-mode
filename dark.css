@@ -1,0 +1,15 @@
+/* 使用 CSS filter 來快速實現 Dark Mode，反轉顏色並調整色相 */
+html {
+    filter: invert(95%) hue-rotate(180deg) !important;
+    background: white !important;
+}
+
+/* 避免圖片、SVG 影片等媒體元素被反轉兩次變成負片，所以把它們再反轉回來 */
+img, svg, video, iframe, canvas {
+    filter: invert(100%) hue-rotate(180deg) !important;
+}
+
+/* 針對 Google Translate 的一些特定修正，確保底色正確 */
+body {
+    background-color: white !important;
+}
